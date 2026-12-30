@@ -1,0 +1,32 @@
+name: Build STOPlien Browser
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Скачиваем код
+        uses: actions/checkout@v4
+
+      - name: Устанавливаем Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Ставим зависимости и сборщик в облаке
+        run: |
+          pip install PyQt5 PyQtWebEngine pyinstaller
+
+      - name: Собираем бинарник
+        run: |
+          pyinstaller --onefile --windowed --name stoplien-browser browser.py
+
+      - name: Выгружаем готовый файл
+        uses: actions/upload-artifact@v4
+        with:
+          name: STOPlien-Browser-Linux
+          path: dist/stoplien-browser
